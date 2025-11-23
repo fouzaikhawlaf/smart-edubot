@@ -1,10 +1,20 @@
 import React from "react";
 
-const Sidebar = ({ currentPage, onChangePage, isLoggedIn, onToggleAuth }) => {
+const Sidebar = ({
+  currentPage,
+  onChangePage,
+  isLoggedIn,
+  onLoginClick,
+  onRegisterClick,
+  onLogoutClick,
+}) => {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
-        <div className="sidebar-logo">🎓</div>
+        <div className="sidebar-logo">
+          {/* Logo education */}
+        
+        </div>
         <div>
           <div className="sidebar-title">Smart EduBot</div>
           <div className="sidebar-subtitle">Plateforme éducative</div>
@@ -41,14 +51,29 @@ const Sidebar = ({ currentPage, onChangePage, isLoggedIn, onToggleAuth }) => {
               {isLoggedIn ? "Connecté" : "Invité"}
             </div>
             <div className="sidebar-role">
-              {isLoggedIn ? "Étudiant" : "Non authentifié"}
+              {isLoggedIn ? "Profil utilisateur" : "Non authentifié"}
             </div>
           </div>
         </div>
 
-        <button className="btn sidebar-auth-btn" onClick={onToggleAuth}>
-          {isLoggedIn ? "Logout" : "Login"}
-        </button>
+        {isLoggedIn ? (
+          <button className="btn sidebar-auth-btn" onClick={onLogoutClick}>
+            Logout
+          </button>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <button className="btn sidebar-auth-btn" onClick={onLoginClick}>
+              Login
+            </button>
+            <button
+              className="btn sidebar-auth-btn"
+              style={{ backgroundColor: "#1d4ed8" }}
+              onClick={onRegisterClick}
+            >
+              Inscription
+            </button>
+          </div>
+        )}
       </div>
     </aside>
   );

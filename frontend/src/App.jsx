@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import AssignmentsPage from "./pages/AssignmentsPage";
 import Sidebar from "./components/Sidebar";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 
 const ChatPlaceholder = () => (
   <div>
@@ -15,27 +17,38 @@ const App = () => {
   const [currentPage, setCurrentPage] = useState("assignments");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const handleChangePage = (page) => {
-    setCurrentPage(page);
+  const handleLoginSuccess = (user) => {
+    console.log("Utilisateur connecté :", user);
+    setIsLoggedIn(true);
+    setCurrentPage("assignments");
   };
 
-  const handleToggleAuth = () => {
-    setIsLoggedIn((prev) => !prev);
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setCurrentPage("login");
   };
 
   return (
     <div className="app-shell">
       <Sidebar
         currentPage={currentPage}
-        onChangePage={handleChangePage}
+        onChangePage={setCurrentPage}
         isLoggedIn={isLoggedIn}
-        onToggleAuth={handleToggleAuth}
+        onLoginClick={() => setCurrentPage("login")}
+        onRegisterClick={() => setCurrentPage("register")}
+        onLogoutClick={handleLogout}
       />
 
       <main className="app-main">
         <div className="app-container">
           {currentPage === "assignments" && <AssignmentsPage />}
           {currentPage === "chat" && <ChatPlaceholder />}
+          {currentPage === "login" && (
+            <LoginPage onSuccess={handleLoginSuccess} />
+          )}
+          {currentPage === "register" && (
+            <RegisterPage onRegistered={() => setCurrentPage("login")} />
+          )}
         </div>
       </main>
     </div>
