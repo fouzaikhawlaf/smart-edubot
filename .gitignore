@@ -1,0 +1,16 @@
+# Build folders
+bin/
+obj/
+.vs/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+
+# Logs
+*.log
+
+# Sensitive config
+**/appsettings.Development.json
+**/appsettings.Local.json
